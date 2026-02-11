@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>digital clock</title>
+    <style>
+        body{
+            background-color: rgb(201, 255, 237);
+        }
+        #displaytime{
+            text-align: center;
+            border: 1px solid black;
+            margin-left: 30%;
+            margin-right: 30%;
+            background-color: rgb(124, 7, 233);
+            color: wheat;
+            border-radius: 10px;
+        }
+        h2{
+            text-align: center;
+            margin-top: 20%;
+        }
+    </style>
+  </head>
+  <body>
+    <h2>The current time is </h2>
+    <h1 id="displaytime"></h1>
+    <script>
+      let displaytime = document.querySelector("#displaytime");
+      let x = () => {
+        let currentdate = new Date();
+        let dimestring = currentdate.toLocaleTimeString();
+        displaytime.innerHTML = `${dimestring}`;
+      };
+      setInterval(x, 1000);
+    </script>
+  </body>
+</html>
